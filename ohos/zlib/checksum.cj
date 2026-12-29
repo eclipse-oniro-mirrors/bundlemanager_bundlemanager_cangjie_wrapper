@@ -66,6 +66,10 @@ public class Checksum {
     ]
     public func crc32(crc: UInt64, buf: ArrayBuffer, callback: AsyncCallback<UInt64>): Unit {
         spawn {
+            if (buf.byteLength == 0) {
+                callback(Option.None, crc & 0xFFFFFFFFu64)
+                return
+            }
             var errCode: Int32 = 0
             let vp = unsafe { acquireArrayRawData(buf.getRawData()) }
             let ret = unsafe {
